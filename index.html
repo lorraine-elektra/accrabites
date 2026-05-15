@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <meta name="theme-color" content="#1B4332" />
+  <title>Accra Bites — Real Ghanaian Street Food</title>
+  <meta name="description" content="Accra Bites serves real Ghanaian street food — waakye, banku, jollof, kelewele and more — delivered fresh across Accra." />
+  <link rel="preload" href="images/hero.jfif" as="image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,800&family=Syne:wght@600;700;800&family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #1B4332;
+      --gold:    #F4A623;
+      --cream:   #FAF7F2;
+      --charcoal:#1C1C1C;
+      --orange:  #D4521A;
+      --white:   #FFFFFF;
+      --green-light: #2D6A4F;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      
+    }
+    .btn {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s, transform 0.2s, border-color 0.25s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-orange { background: var(--orange); color: var(--white); border-color: var(--orange); }
+    .btn-orange:hover { background: #bf4714; border-color: #bf4714; }
+
+    /* Nav Order Now: subtle side-to-side tilt loop + distinct hover (does not affect other orange buttons). */
+    @keyframes nav-order-tilt {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .nav-links .btn.btn-orange {
+      animation: nav-order-tilt 2.15s ease-in-out infinite;
+      transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.25s ease;
+    }
+    .nav-links .btn.btn-orange:hover {
+      animation: none;
+      transform: translateY(-4px) scale(1.06);
+      background: var(--gold);
+      color: var(--charcoal);
+      border-color: var(--gold);
+      box-shadow: 0 14px 38px rgba(244, 166, 35, 0.42);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-links .btn.btn-orange {
+        animation: none;
+      }
+    }
+    .btn-green  { background: var(--green); color: var(--white); border-color: var(--green); }
+    .btn-green:hover  { background: var(--green-light); border-color: var(--green-light); }
+    .btn-outline-white { background: transparent; color: var(--white); border-color: var(--white); }
+    .btn-outline-white:hover { background: var(--white); color: var(--charcoal); }
+    .btn-outline-green { background: transparent; color: var(--green); border-color: var(--green); }
+    .btn-outline-green:hover { background: var(--green); color: var(--white); }
+
+    /* ─── FADE-IN ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--white);
+      padding: 1rem 0;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .nav-logo-img {
+      height: 48px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-logo-text {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--white);
+      padding: 1.5rem 2rem 2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.52), rgba(0,0,0,0.52)),
+        url('images/hero.jfif') center/cover no-repeat;
+    }
+    /* Decorative dots pattern */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(244,166,35,0.15) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero-label {
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto 2.4rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-wave {
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+    }
+
+    /* ══════════════════════════════
+       STATS BAR
+    ══════════════════════════════ */
+    .stats-bar {
+      background: var(--gold);
+      padding: 2rem 0;
+    }
+    .stats-inner {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--charcoal);
+      display: block;
+    }
+    .stat-heart {
+      display: inline-block;
+      line-height: 1;
+      transform-origin: center center;
+      animation: stat-heart-pulse 3s ease-in-out infinite;
+    }
+    @keyframes stat-heart-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.32); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stat-heart { animation: none; }
+    }
+    /* Slightly larger + heavier than 0.8rem/600 for ≥4.5:1 on gold (--gold is light) */
+    .stat-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: #121212;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════
+       MENU
+    ══════════════════════════════ */
+    .menu-section { padding: 2rem 0 2.5rem 0; }
+    .section-header { text-align: center; margin-bottom:2.5rem; }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      margin: 0.4rem 0 0.8rem;
+      line-height: 1.1;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    .menu-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      background: #e8e0d4;
+    }
+    .menu-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e8ddd0, #d4c9b8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .menu-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .menu-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .tag {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: #f0ece6;
+      color: #666;
+    }
+    .tag-hot { background: #fff0e8; color: var(--orange); }
+    .tag-spicy { background: #ffeaea; color: #c0392b; }
+    .tag-fish { background: #e8f4f0; color: var(--green); }
+    .menu-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+    .menu-desc {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+    .menu-price {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--orange);
+    }
+    .btn-order-card {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-order-card:hover { background: var(--green-light); transform: scale(1.04); }
+
+    /* ══════════════════════════════
+       ADD-ONS
+    ══════════════════════════════ */
+    .addons-section {
+      padding: 3rem 0 3rem ;
+      background: linear-gradient(180deg, rgba(237,247,243,0.65) 0%, var(--cream) 100%);
+      border-top: 1px solid rgba(27, 67, 50, 0.08);
+    }
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .addon-card {
+      display: flex;
+      align-items: center;
+      min-height: 4.25rem;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      padding: 1rem 1.25rem 1.1rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(27, 67, 50, 0.06);
+    }
+    .addon-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+    .addon-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      width: 100%;
+      min-width: 0;
+    }
+    .addon-leading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.65rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .addon-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      margin: 0;
+      flex: 0 1 auto;
+    }
+    .addon-price {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--orange);
+      white-space: nowrap;
+    }
+    @media (max-width: 980px) {
+      .addons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .addons-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       HOW IT WORKS
+    ══════════════════════════════ */
+    .how-section {
+      background: var(--green);
+      padding: 3rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .how-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(244,166,35,0.12);
+    }
+    .how-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .how-section .section-title { color: var(--white); }
+    .how-section .label { color: var(--gold); }
+    .how-section .section-sub {
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 2rem 1.8rem;
+      text-align: center;
+    }
+    .step-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .step-desc { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+    /* ══════════════════════════════
+       ABOUT
+    ══════════════════════════════ */
+    .about-section { padding: 2rem 0; }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      background: #d4c9b8;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(160deg, #d4c9b8 0%, #bfb09e 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+     
+    .about-badge-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: var(--charcoal);
+    }
+    .about-badge-txt {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+    .about-text .label { color: var(--orange); margin-bottom: 0.6rem; display: block; }
+    .about-text .section-title { text-align: left; margin-bottom: 1.5rem; }
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+    .about-text p:last-of-type { margin-bottom: 1.8rem; }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    .testi-section {
+      background: #f0ece6;
+      padding: 3rem 0;
+    }
+    .testi-section .section-sub {
+      margin-top: 0.35rem;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 3rem;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      border-left: 4px solid var(--green);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+    .testi-quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.75;
+      color: #444;
+      margin-bottom: 1.2rem;
+    }
+    .testi-author {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--green);
+    }
+    .testi-area {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.78rem;
+      color: #999;
+    }
+
+    /* ══════════════════════════════
+       ORDER / CTA
+    ══════════════════════════════ */
+    .order-section {
+      background: var(--charcoal);
+      padding: 3rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .order-section::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,166,35,0.12) 0%, transparent 70%);
+    }
+    .order-section .label { color: var(--gold); margin-bottom: 0.8rem; display: block; }
+    .order-section .section-title { color: var(--white); margin-bottom: 1rem; }
+    .order-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+    .order-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .order-meta {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .order-meta-item { text-align: center; }
+    .order-meta-icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .order-meta-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    .footer {
+      background: #111;
+      color: rgba(255,255,255,0.55);
+      padding: 2rem 0 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+    .footer-logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-logo-img {
+      height: 56px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+    }
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 2rem;
+    }
+    .footer-nav a {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-divider {
+      width: 100%;
+      max-width: 480px;
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 2rem;
+    }
+    .footer-info a {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-info a:hover { color: var(--gold); }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .footer-social a:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      transform: translateY(-3px);
+    }
+    .footer-bottom-text {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-bottom-text a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-text a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap { max-width: 400px; margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .stats-inner { gap: 2rem; }
+      .about-badge { right: 0.5rem; bottom: -1rem; width: 90px; height: 90px; }
+      .about-badge-num { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo" aria-label="Accra Bites home">
+        <img class="nav-logo-img" src="images/logo.png" width="200" height="56" alt="" decoding="async" />
+        <span class="nav-logo-text">Accra Bites</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#addons">Add-Ons</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wa.me/233123456789" class="btn btn-orange" target="_blank" rel="noopener noreferrer">Order Now</a></li>
+      </ul>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile menu">
+    <a href="#menu">Menu</a>
+    <a href="#addons">Add-Ons</a>
+    <a href="#about">Our Story</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/233123456789" class="btn btn-orange" target="_blank" rel="noopener noreferrer" style="text-align:center;">Order on WhatsApp</a>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="label hero-label reveal">🍽 From the Heart of Accra</div>
+      <h1 class="hero-headline reveal reveal-delay-1">Real Street Food.<br><em>Real Flavour.</em></h1>
+      <p class="hero-sub reveal reveal-delay-2">Hot, fresh Ghanaian chop delivered straight to your door — no fuss, no fakeness.</p>
+      <div class="hero-btns reveal reveal-delay-3">
+        <a href="https://wa.me/233123456789" class="btn btn-green" target="_blank" rel="noopener noreferrer">🟢 Order on WhatsApp</a>
+        <a href="#menu" class="btn btn-outline-white">See Our Menu</a>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F4A623"/>
+    </svg>
+  </section>
+
+  <!-- ══ STATS BAR ══ -->
+  <section class="stats-bar" id="statsBar">
+    <div class="container stats-inner">
+      <div class="stat-item reveal">
+        <span class="stat-num"><span class="stat-count" data-target="500" data-suffix="+">0</span></span>
+        <span class="stat-label">Orders Delivered</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-num"><span class="stat-count" data-target="100" data-suffix="%">0</span></span>
+        <span class="stat-label">Fresh Daily</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-num" aria-hidden="true"><span class="stat-heart">❤️</span></span>
+        <span class="stat-label">Loved Across Accra</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MENU ══ -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <div class="label reveal" style="color:var(--orange);">🍽 What We Serve</div>
+        <h2 class="section-title reveal reveal-delay-1">Today's Menu</h2>
+        <p class="section-sub reveal reveal-delay-2">Everything made fresh. Everything made right.</p>
+      </div>
+      <!-- Main menu photos: Ghana dish files in ./images/ (plus menu-08 combo, menu-15 drink). -->
+      <div class="menu-grid">
+
+        <div class="menu-card reveal">
+          <img class="menu-img" src="images/waakye.jfif" alt="Waakye special with fish, shito and sides" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🍚</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-hot">🔥 Bestseller</span>
+              <span class="tag tag-fish">🐟 With Fish</span>
+            </div>
+            <div class="menu-name">Waakye Special</div>
+            <p class="menu-desc">Rice and beans with spaghetti, fried fish, wele, shito, and egg — the full works.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 45</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20I%27d%20like%20Waakye%20Special" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-1">
+          <img class="menu-img" src="images/bankutilapia.jfif" alt="Grilled fish with banku and pepper" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🐟</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-spicy">🌶 Spicy</span>
+              <span class="tag tag-fish">🐟 With Fish</span>
+            </div>
+            <div class="menu-name">Banku & Tilapia</div>
+            <p class="menu-desc">Hand-rolled banku with grilled tilapia and fresh pepper sauce on the side.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 65</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Banku%20%26%20Tilapia" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-2">
+          <img class="menu-img" src="images/jollofrice.jfif" alt="Jollof rice plate" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🍛</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <div class="menu-name">Jollof Rice Plate</div>
+            <p class="menu-desc">Smoky party-style jollof with chicken or fried fish and a side salad.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 50</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Jollof%20Rice%20Plate" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal">
+          <img class="menu-img" src="images/kelewele.jfif" alt="Spiced fried plantain kelewele" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🍌</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-spicy">🌶 Spicy</span>
+            </div>
+            <div class="menu-name">Kelewele Bag</div>
+            <p class="menu-desc">Spiced fried plantain cubes with roasted groundnuts — the perfect snack.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 20</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Kelewele%20Bag" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-1">
+          <img class="menu-img" src="images/yam kontomire egg.png" alt="Kontomire stew with boiled yam" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🥬</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag">🥚 With Egg</span>
+            </div>
+            <div class="menu-name">Kontomire Stew & Yam</div>
+            <p class="menu-desc">Cocoyam leaves stew over boiled yam with a hard-boiled egg.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 40</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Kontomire%20Stew%20Yam" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-2">
+          <img class="menu-img" src="images/fried yam shito.png" alt="Crispy fried yam with shito" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🍟</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-spicy">🌶 Spicy</span>
+            </div>
+            <div class="menu-name">Fried Yam & Shito</div>
+            <p class="menu-desc">Golden fried yam with house-made black pepper shito.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 25</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Fried%20Yam%20Shito" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal">
+          <img class="menu-img" src="images/fufu light soup.jfif" alt="Soup with fufu" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🍲</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag">🐐 Goat Meat</span>
+            </div>
+            <div class="menu-name">Light Soup & Fufu</div>
+            <p class="menu-desc">Aromatic goat light soup with freshly pounded fufu.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 70</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Light%20Soup%20Fufu" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-2">
+          <img class="menu-img" src="images/red red.jfif" alt="Red red beans with plantain" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🫘</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-hot">🫘 Classic</span>
+            </div>
+            <div class="menu-name">Red Red</div>
+            <p class="menu-desc">Slow-stewed black-eyed peas in palm sauce with ripe fried plantain.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 38</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Red%20Red%20Plantain" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal">
+          <img class="menu-img" src="images/kenkey.jfif" alt="Kenkey with fried fish" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🌽</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-fish">🐟 With Fish</span>
+            </div>
+            <div class="menu-name">Kenkey & Fried Fish</div>
+            <p class="menu-desc">Fermented corn kenkey with crisp fried fish and shito-pepper relish.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 35</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Kenkey%20Fried%20Fish" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-1">
+          <img class="menu-img" src="images/fried rice.jfif" alt="Fried rice with grilled chicken" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🍚</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag">🍗 Chicken</span>
+            </div>
+            <div class="menu-name">Veg Fried Rice & Chicken</div>
+            <p class="menu-desc">Wok-fried rice with mixed veg and marinated grilled chicken thighs.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 48</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Fried%20Rice%20Chicken" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal reveal-delay-2">
+          <img class="menu-img" src="images/fried yam shito.png" alt="Crispy yam chips with pepper dip" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🥔</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-spicy">🌶 Spicy Dip</span>
+            </div>
+            <div class="menu-name">Yam Chips & Pepper Dip</div>
+            <p class="menu-desc">Hand-cut fried yam chips with tomato-pepper dipping sauce.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 22</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Yam%20Chips%20Dip" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal">
+          <img class="menu-img" src="images/rice balls.jfif" alt="Nkatekwan with rice balls" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="menu-img-placeholder" style="display:none;">🌶️</div>
+          <div class="menu-body">
+            <div class="menu-tags">
+              <span class="tag tag-hot">🔥 Goat</span>
+            </div>
+            <div class="menu-name">Nkatekwan & Rice Balls</div>
+            <p class="menu-desc">Groundnutsoup with tender goat — served with rice balls.</p>
+            <div class="menu-footer">
+              <span class="menu-price">GHS 55</span>
+              <a href="https://wa.me/233123456789?text=Hi%20Accra%20Bites%2C%20Nkatekwan%20Rice%20Balls" class="btn-order-card" target="_blank" rel="noopener noreferrer">Order This</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ADD-ONS ══ -->
+  <section class="addons-section" id="addons" aria-labelledby="addons-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="label reveal" style="color:var(--green);">Customise Your Plate</div>
+        <h2 id="addons-heading" class="section-title reveal reveal-delay-1">Add-Ons</h2>
+        <p class="section-sub reveal reveal-delay-2">Extra sides &amp; proteins — bolt them onto any mains when you WhatsApp us.</p>
+      </div>
+      <div class="addons-grid">
+        <article class="addon-card reveal">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Shito</h3>
+              <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 6</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-1">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Green Pepper Sauce</h3>
+            </div>
+            <span class="addon-price">GHS 5</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-2">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Kelewele</h3>
+              <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 15</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-1">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Fried Yam</h3>
+            </div>
+            <span class="addon-price">GHS 14</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-2">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Yam Chips</h3>
+            </div>
+            <span class="addon-price">GHS 12</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Sweet Potato Fries</h3>
+            </div>
+            <span class="addon-price">GHS 13</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-1">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Coleslaw</h3>
+               <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 10</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-2">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Avocado Slices</h3>
+            </div>
+            <span class="addon-price">GHS 14</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Kosua</h3>
+              <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 7</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-1">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Chicken</h3>
+              <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 25</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-2">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Fish</h3>
+               <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 28</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Goat Meat</h3>
+            </div>
+            <span class="addon-price">GHS 32</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-1">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Wele</h3>
+            </div>
+            <span class="addon-price">GHS 8</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-2">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Chofi</h3>
+               <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 22</span>
+          </div>
+        </article>
+
+        <article class="addon-card reveal reveal-delay-2">
+          <div class="addon-footer">
+            <div class="addon-leading">
+              <h3 class="addon-name">Beef</h3>
+               <span class="tag tag-hot">🔥 Bestseller</span>
+            </div>
+            <span class="addon-price">GHS 32</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="label reveal">The Process</div>
+        <h2 class="section-title reveal reveal-delay-1">Getting Your Food is Easy</h2>
+        <p class="section-sub reveal reveal-delay-2">Three quick steps — from craving to chopping.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">01</div>
+          <div class="step-icon">🍽</div>
+          <div class="step-title">Pick Your Food</div>
+          <p class="step-desc">Browse the menu and choose what's calling your name. Mix and match, go for the combo — no rules.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-num">02</div>
+          <div class="step-icon">💬</div>
+          <div class="step-title">Send Us a Message</div>
+          <p class="step-desc">Chat with us on WhatsApp or give us a call. Tell us what you want and where you are — that's it.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-num">03</div>
+          <div class="step-icon">🛵</div>
+          <div class="step-title">We Bring It Hot</div>
+          <p class="step-desc">Sit back and relax. Your food arrives fresh, hot, and ready to chop — straight to your door.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-img-wrap reveal">
+          <img class="about-img" src="images/our-story.jfif" alt="Accra Bites kitchen" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="about-img-placeholder" style="display:none;">👨‍🍳</div>
+        </div>
+        <div class="about-text">
+          <span class="label reveal" style="color:var(--orange);">Our Story</span>
+          <h2 class="section-title reveal reveal-delay-1">Born on the<br>Streets of Accra</h2>
+          <p class="reveal reveal-delay-2">Accra Bites started with a simple idea — the best food in Accra isn't only in fancy restaurants, it's on the streets. We wanted to bring that energy, that realness, straight to your doorstep.</p>
+          <p class="reveal reveal-delay-3">Every dish we make is rooted in recipes passed down through families across Ghana. We don't cut corners — fresh ingredients, traditional methods, and a whole lot of love in every pot.</p>
+          <p class="reveal reveal-delay-4">We're a small team based right here in Accra, proud to celebrate Ghanaian food culture and serve our community one delivery at a time.</p>
+          <a href="#contact" class="btn btn-green reveal reveal-delay-4">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testi-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="label reveal" style="color:var(--green);">Real People, Real Chop</div>
+        <h2 class="section-title reveal reveal-delay-1">What Our Customers Say</h2>
+        <p class="section-sub reveal reveal-delay-2">Word-of-mouth from folks who know good chop.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The waakye is exactly like my grandmother used to make. I order every Saturday without fail — it's become a whole tradition."</p>
+          <div class="testi-author">Abena K.</div>
+          <div class="testi-area">Lapaz, Accra</div>
+        </div>
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Banku and tilapia arrived hot and tasting fresh fresh. Best food delivery in Accra, no cap. These people don't joke with their food."</p>
+          <div class="testi-author">Mensah D.</div>
+          <div class="testi-area">Adenta, Accra</div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"I've tried plenty of delivery services — Accra Bites is the only one that actually tastes like home. Jollof was smoky and perfect."</p>
+          <div class="testi-author">Faiza A.</div>
+          <div class="testi-area">Osu, Accra</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ORDER / CONTACT ══ -->
+  <section class="order-section" id="contact">
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="label reveal">Let's Eat</span>
+      <h2 class="section-title reveal reveal-delay-1">Ready to Order?</h2>
+      <p class="order-sub reveal reveal-delay-2">Chat with us on WhatsApp or give us a call. We deliver fresh and hot across Greater Accra — no wahala.</p>
+      <div class="order-btns reveal reveal-delay-3">
+        <a href="https://wa.me/233123456789" class="btn btn-green" target="_blank" rel="noopener noreferrer">🟢 Order on WhatsApp</a>
+        <a href="tel:+233123456789" class="btn btn-outline-white">📞 Call Us</a>
+      </div>
+      <div class="order-meta reveal reveal-delay-4">
+        <div class="order-meta-item">
+          <div class="order-meta-icon">📍</div>
+          <div class="order-meta-text">Greater Accra<br>Min. order GHS 30</div>
+        </div>
+        <div class="order-meta-item">
+          <div class="order-meta-icon">🕐</div>
+          <div class="order-meta-text">Mon–Sat: 8am–8pm<br>Sunday: 10am–6pm</div>
+        </div>
+        <div class="order-meta-item">
+          <div class="order-meta-icon">🛵</div>
+          <div class="order-meta-text">Fast Delivery<br>Hot & Fresh</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <!-- Nav links -->
+      <ul class="footer-nav" aria-label="Footer navigation">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#addons">Add-Ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <hr class="footer-divider" />
+
+      <!-- Address + Phone -->
+      <div class="footer-info">
+        <span>
+          <a href="https://maps.google.com/?q=14+Oxford+Street,+Osu+RE,+Accra,+Ghana" target="_blank" rel="noopener noreferrer">
+            14 Oxford Street, Osu RE, Accra
+          </a>
+        </span>
+        <span><a href="tel:+233123456789">+233 12 345 6789</a></span>
+      </div>
+
+      <!-- Social icons (SVG) -->
+      <div class="footer-social" aria-label="Social links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/233123456789" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.85L.057 23.926l6.218-1.432A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 01-5.032-1.386l-.36-.214-3.732.859.924-3.617-.235-.372A9.799 9.799 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <p class="footer-bottom-text">
+        &copy; <span id="year"></span> <a href="#">Accra Bites</a> &nbsp;·&nbsp; All rights reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Site interactions: sticky nav, mobile drawer + a11y, scroll reveals,
+     * and dynamic scroll-padding for the fixed navbar (pairs with CSS scroll-behavior).
+     */
+    (function () {
+      'use strict';
+
+      /** Match document scroll-padding-top to navbar height so in-page anchors clear the fixed bar. */
+      function applyNavScrollPadding() {
+        const navEl = document.getElementById('navbar');
+        if (!navEl) return;
+        document.documentElement.style.scrollPaddingTop = `${navEl.offsetHeight}px`;
+      }
+
+      // ── Auto year in footer
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      applyNavScrollPadding();
+      window.addEventListener('resize', applyNavScrollPadding);
+
+      // ── Sticky nav shadow
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+      }
+
+      function syncHamburgerAria(isOpen) {
+        if (!hamburger) return;
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      }
+
+      function closeMobileMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.remove('open');
+        syncHamburgerAria(false);
+      }
+
+      function openMobileMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.add('open');
+        syncHamburgerAria(true);
+      }
+
+      function toggleMobileMenu() {
+        if (!mobileMenu || !hamburger) return;
+        if (mobileMenu.classList.contains('open')) closeMobileMenu();
+        else openMobileMenu();
+      }
+
+      if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', (evt) => {
+          evt.stopPropagation();
+          toggleMobileMenu();
+        });
+      }
+
+      // Close when tapping outside navbar + drawer
+      document.addEventListener('click', (evt) => {
+        if (!navbar || !mobileMenu) return;
+        if (!mobileMenu.classList.contains('open')) return;
+        if (!navbar.contains(evt.target) && !mobileMenu.contains(evt.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      // Bind mobile links in script (no inline onclick); closes when tapping same #section repeatedly
+      if (mobileMenu) {
+        mobileMenu.querySelectorAll('a[href]').forEach((anchor) => {
+          anchor.addEventListener('click', () => {
+            closeMobileMenu();
+          });
+        });
+      }
+
+      // ── Stats bar: count-up + heart pulse handled in CSS
+      const statsBar = document.getElementById('statsBar');
+      const statCountEls = document.querySelectorAll('.stat-count');
+      function finishStatCounts() {
+        statCountEls.forEach((el) => {
+          const t = el.getAttribute('data-target');
+          const s = el.getAttribute('data-suffix') || '';
+          if (t != null) el.textContent = t + s;
+        });
+      }
+      function runStatCountUp() {
+        if (!statCountEls.length) return;
+        const duration = 2000;
+        const easeOutQuad = (p) => p * (2 - p);
+        statCountEls.forEach((el) => {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const suffix = el.getAttribute('data-suffix') || '';
+          if (Number.isNaN(target)) return;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const value = Math.round(easeOutQuad(p) * target);
+            el.textContent = value + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+      if (statsBar && statCountEls.length) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finishStatCounts();
+        } else {
+          const statsCountObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  runStatCountUp();
+                  statsCountObserver.disconnect();
+                }
+              });
+            },
+            { threshold: 0.35 }
+          );
+          statsCountObserver.observe(statsBar);
+        }
+      }
+
+      // ── Scroll reveal (IntersectionObserver only — no duplicate hero timeout)
+      const reveals = document.querySelectorAll('.reveal');
+      if (reveals.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
