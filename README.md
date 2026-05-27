@@ -3,6 +3,7 @@ A responsive, single-file static site for Accra Bites — “real Ghanaian stree
 
 
 ## Live Demo
+https://accrabites.pages.dev/
 
 ## Overview
 Accra Bites is a portfolio-style restaurant landing page with clear sections for street-food favorites, delivery-focused copy for Greater Accra, and a mobile-first layout. No build step: open locally or host as static files.
